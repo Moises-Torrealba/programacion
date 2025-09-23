@@ -1,34 +1,42 @@
-import Cl_controlador from "./Cl_Controlador.js";
+import Cl_Controlador from "./Cl_Controlador.js";
 export default class Cl_vDato {
-    public controlador: Cl_controlador | null = null;
+    public controlador: Cl_Controlador | null = null;
     private inCod: HTMLInputElement;
-    private inD1: HTMLInputElement;
-    private inD2: HTMLInputElement;
-    public btProcesar: HTMLElement; 
-    constructor() {
-        this.inCod = document.getElementById("inCod") as HTMLInputElement;
-        this.inD1 = document.getElementById("inD1") as HTMLInputElement;
-        this.inD2 = document.getElementById("inD2") as HTMLInputElement;
-        this.btProcesar = document.getElementById("btProcesar") as HTMLElement;
+    private ind1: HTMLInputElement;
+    private ind2: HTMLInputElement;
+    public btProcesar: HTMLElement;
 
-        if (!this.inCod || !this.inD1 || !this.inD2 || !this.btProcesar) 
-            throw new Error("Elementos no encontrados");
-        this.btProcesar.onclick = () => {
-            if (!this.controlador) throw new Error("No hay controlador");
-            this.controlador.procesarDato();} 
+    constructor() {
+        this.inCod = document.getElementById("grupoForm_codigo") as HTMLInputElement;
+
+        this.ind1 = document.getElementById("grupoForm_d1") as HTMLInputElement;
+
+        this.ind2 = document.getElementById("grupoForm_d2") as HTMLInputElement;
+
+        this.btProcesar = document.getElementById("mainForm_btProcesar") as HTMLElement;
+
+        //validamos que los elementos existen
+
+        if(!this.inCod || !this.ind1 || !this.ind2) throw new Error("Elementos no encontrados");
+
+    this.btProcesar.onclick = () => {
+        if(!this.controlador) throw new Error("Controlador no encontrado");
+        this.controlador.procesarDato();
+    };
 }
-    get cod(): string {
-        return this.inCod.value;
-    }
-    get d1(): number {
-        return Number(this.inD1.value);
-    }
-    get d2(): number {
-        return Number(this.inD2.value);
-    }
-    reporteDato({
-        cod = "", 
-        promedio = 0}): void {
-            //if (!this.mDato) throw new Error("No hay controlador");
-        }
+
+get cod(): string {
+    if(!this.inCod) throw new Error("Elemento no encontrado");
+    return this.inCod.value;
+}
+
+get d1(): number {
+    if(!this.ind1) throw new Error("Elemento no encontrado");
+    return this.ind1.valueAsNumber;
+}
+
+get d2(): number {
+    if(!this.ind2) throw new Error("Elemento no encontrado");
+    return this.ind2.valueAsNumber;
+}
 }

@@ -6,13 +6,24 @@
     <title>Document</title>
 </head>
 <body>
-    <section>
+<section id="grupoForm">
         <h3>Datos de los grupos</h3>
-        <input type="text" id="inCod" placeholder="Código del Grupo"></input>
-        <input type="number" id="inD1" placeholder="Dato 1"></input>
-        <input type="number" id="inD2" placeholder="Dato 2"></input>
-        <button id="btProcesar">Procesar</button>
-        
+    <!-- IDs ajustados para coincidir con Cl_vDato.ts -->
+    <input type="text" id="grupoForm_codigo" placeholder="Código del Grupo">
+    <input type="number" id="grupoForm_d1" placeholder="Dato 1">
+    <input type="number" id="grupoForm_d2" placeholder="Dato 2">
+    <button id="mainForm_btProcesar">Procesar</button>
+            
     </section>
+
+    <section id="mainForm">
+        <h3>Info del Grupo</h3>
+        <div id="mainForm_salida"></div>
+    </section>
+
+    <script type="module">
+        import Cl_Principal from "./dist/principal.js";
+        new Cl_Principal()
+    </script>
 </body>
 </html>
